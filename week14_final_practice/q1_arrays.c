@@ -14,18 +14,23 @@ int main() {
     int count = 0;
     double average;
 
+//Asking for 6 number to enter// 
     printf("Enter 6 scores: ");
 
+//Get the scores and calculate//
     for (int i = 0; i < SIZE; i++) {
         scanf("%d", &lalantacon[i]);
         sum += lalantacon[i];
     }
 
+//Calculate the average of the scores//
     average = (double)sum / SIZE;
 
+//Set the first score as the initial highest and lowest//
     highest = lalantacon[0];
     lowest = lalantacon[0];
 
+//Find the highest and lowest score and their indexes//
     for (int i = 1; i < SIZE; i++) {
         if (lalantacon[i] > highest) {
             highest = lalantacon[i];
@@ -38,12 +43,14 @@ int main() {
         }
     }
 
+//Count how many scores are above the average//
     for (int i = 0; i < SIZE; i++) {
         if (lalantacon[i] > average) {
             count++;
         }
     }
 
+//Display all calculated results//
     printf("Sum: %d\n", sum);
     printf("Average: %.2f\n", average);
     printf("Highest: %d at index %d\n", highest, highIndex);
